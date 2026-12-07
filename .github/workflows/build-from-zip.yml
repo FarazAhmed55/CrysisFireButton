@@ -32,8 +32,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip CrysisFireButton-project.zip -d unpacked
-
+        run: |
+          ZIP_FILE=$(find . -maxdepth 3 -type f -iname 'CrysisFireButton-project*.zip' -print -quit)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ZIP file not found. Repository files:"
+            find . -maxdepth 3 -type f
+            exit 1
+          fi
+          echo "Found ZIP: $ZIP_FILE"
+          unzip "$ZIP_FILE" -d unpacked
       - name: Build APK
         working-directory: unpacked/CrysisFireButton
         run: gradle assembleDebug
