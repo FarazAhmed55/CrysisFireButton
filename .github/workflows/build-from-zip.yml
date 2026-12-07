@@ -33,7 +33,7 @@ jobs:
 
       - name: Extract project
         run: |
-          ZIP_FILE=$(find . -maxdepth 3 -type f -iname 'CrysisFireButton-project-shizuku-provider-fix.zip' -print -quit)
+          ZIP_FILE=$(find . -maxdepth 3 -type f -iname 'CrysisFireButton-project-shizuku-binding-fix.zip.' -print -quit)
           if [ -z "$ZIP_FILE" ]; then
             echo "ZIP file not found. Repository files:"
             find . -maxdepth 3 -type f
